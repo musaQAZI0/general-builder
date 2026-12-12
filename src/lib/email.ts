@@ -2,7 +2,7 @@ import { Resend } from "resend";
 
 const RESEND_API_KEY = process.env.RESEND_API_KEY;
 const RESEND_FROM_EMAIL = process.env.RESEND_FROM_EMAIL;
-const OWNER_EMAIL = process.env.OWNER_EMAIL || "uzairawan211@gmail.com";
+const OWNER_EMAIL = process.env.OWNER_EMAIL || "Flintlimited.co@gmail.com";
 
 let resend: Resend | null = null;
 

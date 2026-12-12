@@ -8,13 +8,14 @@ import "@fontsource/cormorant-garamond/600.css";
 import "@fontsource/cormorant-garamond/600-italic.css";
 import "./globals.css";
 import Providers from "./providers";
+import { COMPANY } from "@/lib/company";
 
 export const metadata: Metadata = {
   title: { default: "Flint LTD — Construction & Building Services", template: "%s | Flint LTD" },
   description:
     "Professional general building services: extensions, refurbishment, electrical, plumbing and painting.",
   applicationName: "Flint LTD",
-  metadataBase: new URL(process.env.NEXTAUTH_URL || "https://flintltd.co.uk"),
+  metadataBase: new URL(COMPANY.siteUrl),
   alternates: { canonical: "/" },
   openGraph: {
     title: "Flint LTD — Construction & Building Services",

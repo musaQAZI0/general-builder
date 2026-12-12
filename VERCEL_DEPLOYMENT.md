@@ -9,9 +9,9 @@ MONGODB_URI=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/general-bu
 NEXTAUTH_SECRET=<long-random-secret>
 NEXTAUTH_URL=https://flintltd.co.uk
 RESEND_API_KEY=re_xxxxxxxxx
-RESEND_FROM_EMAIL=Flint LTD <no-reply@flintltd.co.uk>
-OWNER_EMAIL=owner@example.com
-ADMIN_EMAILS=owner@example.com
+RESEND_FROM_EMAIL=info@flintltd.co.uk
+OWNER_EMAIL=Flintlimited.co@gmail.com
+ADMIN_EMAILS=Flintlimited.co@gmail.com
 ```
 
 Create an API key in Resend and verify the sending domain used by

@@ -1,5 +1,6 @@
 export const COMPANY = {
   name: "Flint LTD",
+  siteUrl: "https://flintltd.co.uk",
   address: ["66 Paul Street", "London", "EC2A 4NA", "United Kingdom"],
   registrationNumber: "17166164",
   accounts: {
