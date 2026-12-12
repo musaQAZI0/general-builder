@@ -36,7 +36,7 @@ function LoginForm() {
       return;
     }
 
-    window.location.assign(res.url || callbackUrl);
+    window.location.assign(callbackUrl);
   };
 
   return (
