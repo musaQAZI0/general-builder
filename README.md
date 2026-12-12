@@ -8,14 +8,15 @@ Full-stack website and client portal for a building/construction business.
 - Tailwind CSS
 - NextAuth.js credentials auth with JWT sessions
 - MongoDB Atlas/local MongoDB + Mongoose
-- Nodemailer email notifications
+- Resend email notifications
 - React Hook Form + Zod validation
 - Playwright end-to-end tests
 
 ## Local Setup
 
 1. Copy `.env.example` to `.env.local`.
-2. Set `MONGODB_URI`, `NEXTAUTH_SECRET`, `NEXTAUTH_URL`, and email variables.
+2. Set `MONGODB_URI`, `NEXTAUTH_SECRET`, `NEXTAUTH_URL`, `RESEND_API_KEY`,
+   `RESEND_FROM_EMAIL`, and `OWNER_EMAIL`. Verify the sender's domain in Resend.
 3. Install and run:
 
 ```bash

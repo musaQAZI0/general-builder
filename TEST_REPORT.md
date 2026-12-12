@@ -31,8 +31,8 @@ applicable** to this app (see Deviations below).
 - The test DB is wiped + re-seeded with one known user before the suite, and
   wiped again after. Signup tests use unique emails and clean up after
   themselves, so the suite is re-runnable.
-- `EMAIL_PASS` is blanked for tests → the reset link is console-logged, no real
-  emails are sent.
+- Resend configuration is blanked for tests → the reset link is console-logged,
+  no real emails are sent.
 - Global setup performs a warm-up login to pre-compile the NextAuth route +
   middleware, removing dev-mode cold-start flakiness.
 

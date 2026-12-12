@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const baseUrl = process.env.NEXTAUTH_URL || "http://localhost:3000";
+const baseUrl = process.env.NEXTAUTH_URL || "https://flintltd.co.uk";
 
 export default function robots(): MetadataRoute.Robots {
   return {

@@ -7,17 +7,21 @@ Add these in Vercel Project Settings -> Environment Variables.
 ```bash
 MONGODB_URI=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/general-builder?retryWrites=true&w=majority
 NEXTAUTH_SECRET=<long-random-secret>
-NEXTAUTH_URL=https://your-project.vercel.app
-EMAIL_USER=your-email@gmail.com
-EMAIL_PASS=your-google-app-password
+NEXTAUTH_URL=https://flintltd.co.uk
+RESEND_API_KEY=re_xxxxxxxxx
+RESEND_FROM_EMAIL=Flint LTD <no-reply@flintltd.co.uk>
 OWNER_EMAIL=owner@example.com
 ADMIN_EMAILS=owner@example.com
 ```
 
-When you connect a custom domain, update `NEXTAUTH_URL` to the final production domain:
+Create an API key in Resend and verify the sending domain used by
+`RESEND_FROM_EMAIL` before deploying. Keep the API key private and configure
+both variables in Vercel for each environment that sends email.
+
+If your production domain changes, update `NEXTAUTH_URL` to the final production domain:
 
 ```bash
-NEXTAUTH_URL=https://your-domain.co.uk
+NEXTAUTH_URL=https://flintltd.co.uk
 ```
 
 Do not include a trailing slash.

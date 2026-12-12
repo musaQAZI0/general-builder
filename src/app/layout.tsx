@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description:
     "Professional general building services: extensions, refurbishment, electrical, plumbing and painting.",
   applicationName: "Flint LTD",
-  metadataBase: new URL(process.env.NEXTAUTH_URL || "http://localhost:3000"),
+  metadataBase: new URL(process.env.NEXTAUTH_URL || "https://flintltd.co.uk"),
   alternates: { canonical: "/" },
   openGraph: {
     title: "Flint LTD — Construction & Building Services",

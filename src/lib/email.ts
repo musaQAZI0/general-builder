@@ -1,10 +1,10 @@
-import nodemailer from "nodemailer";
+import { Resend } from "resend";
 
-const EMAIL_USER = process.env.EMAIL_USER;
-const EMAIL_PASS = process.env.EMAIL_PASS;
+const RESEND_API_KEY = process.env.RESEND_API_KEY;
+const RESEND_FROM_EMAIL = process.env.RESEND_FROM_EMAIL;
 const OWNER_EMAIL = process.env.OWNER_EMAIL || "uzairawan211@gmail.com";
 
-let transporter: nodemailer.Transporter | null = null;
+let resend: Resend | null = null;
 
 function escapeHtml(value: string): string {
   const entities: Record<string, string> = {
@@ -13,29 +13,48 @@ function escapeHtml(value: string): string {
   return value.replace(/[&<>"']/g, (char) => entities[char] || char);
 }
 
-function getTransporter(): nodemailer.Transporter | null {
-  if (!EMAIL_USER || !EMAIL_PASS) return null;
-  if (!transporter) {
-    transporter = nodemailer.createTransport({
-      service: "gmail",
-      auth: {
-        user: EMAIL_USER,
-        pass: EMAIL_PASS,
-      },
-    });
+function getResend(): Resend | null {
+  if (!RESEND_API_KEY && !RESEND_FROM_EMAIL) return null;
+  if (!RESEND_API_KEY || !RESEND_FROM_EMAIL) {
+    throw new Error(
+      "RESEND_API_KEY and RESEND_FROM_EMAIL must both be configured."
+    );
   }
-  return transporter;
+
+  if (!resend) resend = new Resend(RESEND_API_KEY);
+  return resend;
+}
+
+async function sendEmail({
+  to,
+  subject,
+  html,
+  text,
+  replyTo,
+}: {
+  to: string;
+  subject: string;
+  html: string;
+  text: string;
+  replyTo?: string;
+}): Promise<boolean> {
+  const client = getResend();
+  if (!client) return false;
+
+  const { error } = await client.emails.send({
+    from: RESEND_FROM_EMAIL!,
+    to,
+    subject,
+    html,
+    text,
+    ...(replyTo ? { replyTo } : {}),
+  });
+
+  if (error) throw new Error(`Resend failed to send email: ${error.message}`);
+  return true;
 }
 
 export async function sendPasswordResetEmail(to: string, resetUrl: string) {
-  const mailer = getTransporter();
-
-  if (!mailer) {
-    console.warn("EMAIL_USER / EMAIL_PASS not set; not sending a real email.");
-    console.log(`Password reset link for ${to}:\n${resetUrl}\n`);
-    return;
-  }
-
   const html = `
     <div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; padding: 24px; background:#111827; color:#f3f4f6; border-radius:12px;">
       <h2 style="color:#f59e0b; margin-top:0;">Reset your password</h2>
@@ -49,13 +68,17 @@ export async function sendPasswordResetEmail(to: string, resetUrl: string) {
     </div>
   `;
 
-  await mailer.sendMail({
-    from: `"Flint LTD" <${EMAIL_USER}>`,
+  const sent = await sendEmail({
     to,
     subject: "Reset your Flint LTD password",
     html,
     text: `Reset your password using this link, which expires in 1 hour: ${resetUrl}`,
   });
+
+  if (!sent) {
+    console.warn("Resend is not configured; not sending a real email.");
+    console.log(`Password reset link for ${to}:\n${resetUrl}\n`);
+  }
 }
 
 export interface QuoteNotification {
@@ -74,10 +97,8 @@ export interface QuoteNotification {
 
 export async function sendQuoteNotificationEmail(quote: QuoteNotification) {
   const serviceLabel = quote.service?.trim().replace(/[\r\n]/g, " ") || "General Enquiry";
-  const mailer = getTransporter();
-
-  if (!mailer) {
-    console.warn("EMAIL_USER / EMAIL_PASS not set; not sending quote emails.");
+  if (!getResend()) {
+    console.warn("Resend is not configured; not sending quote emails.");
     console.log(`New quote request (${serviceLabel}) from ${quote.name} / ${quote.phone}:\n${quote.message}\n`);
     if (quote.email) console.log(`Customer confirmation email would be sent to ${quote.email}`);
     return;
@@ -136,18 +157,16 @@ export async function sendQuoteNotificationEmail(quote: QuoteNotification) {
     `Submitted: ${submittedAt}`,
   ].join("\n");
 
-  await mailer.sendMail({
-    from: `"Flint LTD Website" <${EMAIL_USER}>`,
+  await sendEmail({
     to: OWNER_EMAIL,
-    replyTo: quote.email || EMAIL_USER,
     subject: `New Quote Request - ${serviceLabel}`,
     html,
     text,
+    replyTo: quote.email || RESEND_FROM_EMAIL!,
   });
 
   if (quote.email) {
-    await mailer.sendMail({
-      from: `"Flint LTD" <${EMAIL_USER}>`,
+    await sendEmail({
       to: quote.email,
       subject: "We received your Flint LTD project request",
       html: `

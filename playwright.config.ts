@@ -8,8 +8,7 @@ import { defineConfig, devices } from "@playwright/test";
  *    so they never collide with your normal `npm run dev` on port 3000.
  *  - That server is pointed at a SEPARATE database (general-builder-test) via
  *    the MONGODB_URI env var, so tests never touch your real data.
- *  - EMAIL_PASS is blanked so the forgot-password flow logs the reset link to the
- *    console instead of sending real Gmail messages during tests.
+ *  - Resend configuration is blanked so tests never send real email.
  */
 
 const PORT = 3300;
@@ -64,9 +63,8 @@ export default defineConfig({
       MONGODB_URI: TEST_MONGODB_URI,
       NEXTAUTH_SECRET: "test-secret-for-e2e-only-not-for-production",
       NEXTAUTH_URL: BASE_URL,
-      // Blank credentials -> reset link is console-logged, no real emails sent.
-      EMAIL_USER: "",
-      EMAIL_PASS: "",
+      RESEND_API_KEY: "",
+      RESEND_FROM_EMAIL: "",
     },
   },
 });
