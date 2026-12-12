@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -18,18 +18,27 @@ const labelClass = "mb-2 block text-sm font-bold text-[#18372f]";
 const errorClass = "mt-1 text-sm text-red-700";
 
 export default function QuoteForm({ defaultService, onSuccess }: QuoteFormProps) {
-  const { status } = useSession();
+  const { data: session, status } = useSession();
   const [serverError, setServerError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
 
   const {
     register,
     handleSubmit,
+    getValues,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm<QuoteInput>({
     resolver: zodResolver(quoteSchema),
     defaultValues: { service: defaultService ?? "" },
   });
+
+  useEffect(() => {
+    const email = session?.user?.email;
+    if (email && !getValues("email")) {
+      setValue("email", email);
+    }
+  }, [getValues, session?.user?.email, setValue]);
 
   const onSubmit = async (data: QuoteInput) => {
     setServerError(null);

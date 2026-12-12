@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { login, logout } from "./helpers/auth";
+import { TEST_USER } from "./helpers/constants";
 
 const SERVICES = [
   "Extensions",
@@ -32,6 +33,7 @@ test.describe("Dashboard / services", () => {
 
     await expect(page.locator('input[name="name"]')).toBeVisible();
     await expect(page.locator('textarea[name="message"]')).toBeVisible();
+    await expect(page.locator('input[name="email"]')).toHaveValue(TEST_USER.email);
   });
 
   test("logout clears the session", async ({ page }) => {
