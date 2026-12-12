@@ -27,6 +27,24 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
+const businessJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "GeneralContractor",
+  name: COMPANY.name,
+  url: COMPANY.siteUrl,
+  image: `${COMPANY.siteUrl}/flint-logo-ai.png`,
+  telephone: COMPANY.mainPhone.href.replace(/^tel:/, ""),
+  email: COMPANY.accounts.email,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: COMPANY.address[0],
+    addressLocality: COMPANY.address[1],
+    postalCode: COMPANY.address[2],
+    addressCountry: "GB",
+  },
+  areaServed: ["Richmond, London", "Clapham, London", "Hampstead, London", "Ealing, London"],
+};
+
 // Ensures <meta name="viewport" content="width=device-width, initial-scale=1" />
 // is emitted for correct mobile scaling.
 export const viewport: Viewport = {
@@ -42,6 +60,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(businessJsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
         <Providers>{children}</Providers>
       </body>
     </html>

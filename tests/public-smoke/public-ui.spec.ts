@@ -11,6 +11,30 @@ test("homepage renders modern public UI and logo", async ({ page }) => {
   await expect(page.getByText("Client and business support")).toBeVisible();
 });
 
+test("homepage includes local contractor structured data", async ({ page }) => {
+  await page.goto("/");
+
+  const jsonLd = await page
+    .locator('script[type="application/ld+json"]')
+    .evaluate((script) => JSON.parse(script.textContent ?? "{}"));
+
+  expect(jsonLd).toMatchObject({
+    "@context": "https://schema.org",
+    "@type": "GeneralContractor",
+    name: "Flint LTD",
+    url: "https://flintltd.co.uk",
+    telephone: "+447440050152",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "66 Paul Street",
+      addressLocality: "London",
+      postalCode: "EC2A 4NA",
+      addressCountry: "GB",
+    },
+    areaServed: expect.arrayContaining(["Richmond, London", "Clapham, London", "Hampstead, London", "Ealing, London"]),
+  });
+});
+
 test("contact page exposes accounts details", async ({ page }) => {
   await page.goto("/contact");
 
