@@ -10,10 +10,10 @@ function RequestFormPanel() {
   const service = params.get("service") || "General enquiry";
 
   return (
-    <main className="min-h-screen bg-[#f5f7f8] px-5 py-8 text-[#082638] sm:px-8 lg:px-10">
+    <div className="text-[#082638]">
       <div className="mx-auto max-w-3xl">
-        <Link href="/dashboard" className="text-xs font-bold uppercase tracking-[.18em] text-[#007f78]">
-          &lt;- Back to dashboard
+        <Link href="/dashboard/requests" className="text-xs font-bold uppercase tracking-[.18em] text-[#007f78]">
+          &lt;- Back to requests
         </Link>
         <section className="mt-8 border border-[#082638]/10 bg-white p-6 text-[#082638] shadow-sm sm:p-8">
           <p className="text-xs font-bold uppercase tracking-[.18em] text-[#007f78]">Project request</p>
@@ -24,13 +24,13 @@ function RequestFormPanel() {
           </div>
         </section>
       </div>
-    </main>
+    </div>
   );
 }
 
 export default function DashboardRequestPage() {
   return (
-    <Suspense fallback={<main className="min-h-screen bg-[#f5f7f8] p-8 text-[#082638]">Loading...</main>}>
+    <Suspense fallback={<p role="status">Loading request form...</p>}>
       <RequestFormPanel />
     </Suspense>
   );

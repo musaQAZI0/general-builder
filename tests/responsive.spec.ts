@@ -88,7 +88,7 @@ test.describe("Responsive design", () => {
     }) => {
       await login(page);
       await page.setViewportSize({ width: vp.width, height: vp.height });
-      for (const path of ["/dashboard", "/contact"]) {
+      for (const path of ["/dashboard", "/dashboard/requests", "/dashboard/services", "/dashboard/accounts", "/dashboard/support", "/dashboard/request", "/contact"]) {
         await page.goto(path);
         expect(
           await hasHorizontalOverflow(page),
@@ -98,21 +98,21 @@ test.describe("Responsive design", () => {
     });
   }
 
-  test("service cards: 1 column on mobile, 2 on tablet, 3 on desktop", async ({
+  test("service cards: 1 column on mobile, 2 on tablet, 5 on desktop", async ({
     page,
   }) => {
     await login(page);
 
     await page.setViewportSize({ width: 375, height: 812 });
-    await page.goto("/dashboard");
+    await page.goto("/dashboard/services");
     expect(await topRowColumns(page)).toBe(1);
 
     await page.setViewportSize({ width: 768, height: 1024 });
-    await page.goto("/dashboard");
+    await page.goto("/dashboard/services");
     expect(await topRowColumns(page)).toBe(2);
 
     await page.setViewportSize({ width: 1280, height: 800 });
-    await page.goto("/dashboard");
+    await page.goto("/dashboard/services");
     expect(await topRowColumns(page)).toBe(5);
   });
 });
