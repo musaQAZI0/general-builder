@@ -170,7 +170,7 @@ export async function sendQuoteNotificationEmail(quote: QuoteNotification) {
       to: quote.email,
       subject: "We received your Flint LTD project request",
       html: `
-        <div style="font-family: Arial, sans-serif; max-width: 520px; margin: 0 auto; padding: 24px; background:#f7f3e9; color:#18372f;">
+        <div style="font-family: Arial, sans-serif; max-width: 520px; margin: 0 auto; padding: 24px; background:#f5f7f8; color:#082638;">
           <h2 style="margin-top:0;">Project request received</h2>
           <p>Thanks ${safe.name}. We have received your ${safe.service.toLowerCase()} request and will review the details before getting in touch.</p>
           <p><strong>Typical reply:</strong> within 24 hours.</p>

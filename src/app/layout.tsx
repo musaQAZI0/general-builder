@@ -32,7 +32,7 @@ const businessJsonLd = {
   "@type": "GeneralContractor",
   name: COMPANY.name,
   url: COMPANY.siteUrl,
-  image: `${COMPANY.siteUrl}/flint-logo-ai.png`,
+  image: `${COMPANY.siteUrl}/flint-logo-hd.png`,
   telephone: COMPANY.mainPhone.href.replace(/^tel:/, ""),
   email: COMPANY.accounts.email,
   address: {

@@ -13,11 +13,11 @@ const config: Config = {
         display: ["Cormorant Garamond", "Georgia", "serif"],
       },
       colors: {
-        brand: { 500: "#376f60", 600: "#234d43", 700: "#172522" },
+        brand: { 500: "#009f95", 600: "#007f78", 700: "#082638" },
         base: {
-          800: "#35504a", 900: "#234d43", 950: "#172522",
+          800: "#40596b", 900: "#007f78", 950: "#082638",
         },
-        ink: "#172522", green: "#234d43", canvas: "#f5f3ed", sand: "#d9c79f", muted: "#68736f",
+        ink: "#082638", green: "#007f78", canvas: "#f5f7f8", sand: "#62ccc3", muted: "#627580",
       },
     },
   },

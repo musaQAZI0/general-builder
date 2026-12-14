@@ -15,17 +15,17 @@ export default function QuoteModal({ service, onClose }: QuoteModalProps) {
     >
       <div
         data-testid="quote-modal"
-        className="max-h-[90vh] w-full max-w-md overflow-y-auto border border-[#18372f]/10 bg-white p-6 shadow-2xl"
+        className="max-h-[90vh] w-full max-w-md overflow-y-auto border border-[#082638]/10 bg-white p-6 shadow-2xl"
         onClick={(event) => event.stopPropagation()}
       >
         <div className="mb-4 flex items-start justify-between">
           <div>
-            <h2 className="text-xl font-bold text-[#18372f]">Request a Quote</h2>
-            {service && <p className="mt-1 text-sm text-[#245548]">{service}</p>}
+            <h2 className="text-xl font-bold text-[#082638]">Request a Quote</h2>
+            {service && <p className="mt-1 text-sm text-[#007f78]">{service}</p>}
           </div>
           <button
             onClick={onClose}
-            className="p-1 text-slate-500 transition hover:bg-[#f6f4ef] hover:text-[#18372f]"
+            className="p-1 text-slate-500 transition hover:bg-[#f5f7f8] hover:text-[#082638]"
             aria-label="Close"
           >
             x

@@ -8,6 +8,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { loginSchema, type LoginInput } from "@/lib/validation";
 import Navbar from "@/components/Navbar";
+import BrandHeroImage from "@/components/BrandHeroImage";
 
 function LoginForm() {
   const params = useSearchParams();
@@ -41,11 +42,11 @@ function LoginForm() {
 
   return (
     <div className="mx-auto w-full max-w-lg lg:mx-0">
-      <Link href="/" className="text-xs font-bold uppercase tracking-[.18em] text-[#a98235]">
+      <Link href="/" className="text-xs font-bold uppercase tracking-[.18em] text-[#007f78]">
         &lt;- Back to home
       </Link>
-      <p className="mt-10 text-xs font-bold uppercase tracking-[.2em] text-[#a98235]">Client portal</p>
-      <h1 className="mt-3 text-4xl font-bold tracking-[-.035em] text-[#18372f] sm:text-5xl">Welcome back.</h1>
+      <p className="mt-10 text-xs font-bold uppercase tracking-[.2em] text-[#007f78]">Client portal</p>
+      <h1 className="mt-3 text-4xl font-bold tracking-[-.035em] text-[#082638] sm:text-5xl">Welcome back.</h1>
       <p className="mt-4 text-sm leading-6 text-slate-600">Sign in to view services and request an estimate for your next project.</p>
 
       {params.get("registered") === "1" && (
@@ -67,11 +68,11 @@ function LoginForm() {
         <div>
           <div className="mb-2 flex items-center justify-between">
             <label htmlFor="login-password" className="block text-sm font-bold">Password</label>
-            <Link href="/forgot-password" className="text-xs font-bold text-[#245548] hover:underline">Forgot password?</Link>
+            <Link href="/forgot-password" className="text-xs font-bold text-[#007f78] hover:underline">Forgot password?</Link>
           </div>
           <div className="relative">
             <input id="login-password" type={showPassword ? "text" : "password"} autoComplete="current-password" {...register("password")} className="min-h-[52px] w-full !pr-16" />
-            <button type="button" onClick={() => setShowPassword((value) => !value)} className="absolute inset-y-0 right-0 px-4 text-xs font-bold text-[#245548]">
+            <button type="button" onClick={() => setShowPassword((value) => !value)} className="absolute inset-y-0 right-0 px-4 text-xs font-bold text-[#007f78]">
               {showPassword ? "Hide" : "Show"}
             </button>
           </div>
@@ -82,8 +83,8 @@ function LoginForm() {
         </button>
       </form>
 
-      <p className="mt-6 text-center text-sm text-slate-600">New to Flint LTD? <Link href="/signup" className="font-bold text-[#245548] hover:underline">Create an account</Link></p>
-      <div className="mt-8 grid grid-cols-3 gap-3 border-t border-[#18372f]/10 pt-6 text-center text-[10px] font-bold uppercase tracking-[.08em] text-slate-500">
+      <p className="mt-6 text-center text-sm text-slate-600">New to Flint LTD? <Link href="/signup" className="font-bold text-[#007f78] hover:underline">Create an account</Link></p>
+      <div className="mt-8 grid grid-cols-3 gap-3 border-t border-[#082638]/10 pt-6 text-center text-[10px] font-bold uppercase tracking-[.08em] text-slate-500">
         <span>Secure login</span>
         <span>Private details</span>
         <span>Fast estimates</span>
@@ -94,7 +95,7 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <div className="min-h-screen bg-[#f7f3e9]">
+    <div className="min-h-screen bg-[#f5f7f8]">
       <Navbar />
       <main className="grid min-h-[calc(100vh-78px)] lg:grid-cols-[.9fr_1.1fr]">
         <section className="flex items-center px-5 py-12 sm:px-10 lg:px-14 xl:pl-[max(3.5rem,calc((100vw-1280px)/2+2.5rem))]">
@@ -102,10 +103,10 @@ export default function LoginPage() {
             <LoginForm />
           </Suspense>
         </section>
-        <aside className="relative hidden overflow-hidden bg-[#18372f] lg:block">
-          <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1400&q=88')] bg-cover bg-center" />
-          <div className="absolute inset-x-10 bottom-10 bg-[#18372f] p-8 text-white xl:inset-x-14 xl:bottom-14">
-            <p className="text-xs font-bold uppercase tracking-[.18em] text-[#d2b776]">One team. Every trade.</p>
+        <aside className="relative hidden overflow-hidden bg-[#082638] lg:block">
+          <BrandHeroImage />
+          <div className="absolute inset-x-10 bottom-10 bg-[#082638] p-8 text-white xl:inset-x-14 xl:bottom-14">
+            <p className="text-xs font-bold uppercase tracking-[.18em] text-[#62ccc3]">One team. Every trade.</p>
             <h2 className="mt-4 text-3xl font-bold leading-tight">Your project,<br />managed properly.</h2>
             <div className="mt-6 flex gap-6 text-xs text-white/65"><span>Fixed estimates</span><span>Fully insured</span></div>
           </div>

@@ -13,8 +13,8 @@ interface QuoteFormProps {
   onSuccess?: () => void;
 }
 
-const fieldClass = "min-h-12 w-full border border-[#18372f]/20 bg-white px-4 py-3 text-[#18372f] focus:border-[#245548] focus:outline-none focus:ring-2 focus:ring-[#245548]/20";
-const labelClass = "mb-2 block text-sm font-bold text-[#18372f]";
+const fieldClass = "min-h-12 w-full border border-[#082638]/20 bg-white px-4 py-3 text-[#082638] focus:border-[#007f78] focus:outline-none focus:ring-2 focus:ring-[#007f78]/20";
+const labelClass = "mb-2 block text-sm font-bold text-[#082638]";
 const errorClass = "mt-1 text-sm text-red-700";
 
 export default function QuoteForm({ defaultService, onSuccess }: QuoteFormProps) {
@@ -62,7 +62,7 @@ export default function QuoteForm({ defaultService, onSuccess }: QuoteFormProps)
 
   if (success) {
     return (
-      <div role="status" className="border border-[#245548]/20 bg-[#edf4ee] p-6 text-[#18372f]">
+      <div role="status" className="border border-[#007f78]/20 bg-[#eaf7f5] p-6 text-[#082638]">
         <h2 className="text-xl font-bold">Request received</h2>
         <p className="mt-2 text-sm leading-6">Thank you. We will review your project details and contact you about the next step.</p>
         {status !== "authenticated" && (
@@ -76,7 +76,7 @@ export default function QuoteForm({ defaultService, onSuccess }: QuoteFormProps)
   }
 
   return (
-    <form noValidate onSubmit={handleSubmit(onSubmit)} className="space-y-5 text-[#18372f]">
+    <form noValidate onSubmit={handleSubmit(onSubmit)} className="space-y-5 text-[#082638]">
       <p className="text-sm leading-6 text-slate-600">Tell us the essentials. You can add more detail if you have it.</p>
       {serverError && <div role="alert" className="border-l-4 border-red-600 bg-red-50 px-4 py-3 text-sm text-red-800">{serverError}</div>}
 
@@ -121,8 +121,8 @@ export default function QuoteForm({ defaultService, onSuccess }: QuoteFormProps)
         {errors.message && <p className={errorClass}>{errors.message.message}</p>}
       </div>
 
-      <details className="border-y border-[#18372f]/10 py-4">
-        <summary className="cursor-pointer text-sm font-bold text-[#245548]">Add more project details (optional)</summary>
+      <details className="border-y border-[#082638]/10 py-4">
+        <summary className="cursor-pointer text-sm font-bold text-[#007f78]">Add more project details (optional)</summary>
         <div className="mt-5 grid gap-5 sm:grid-cols-2">
           <div>
             <label htmlFor="quote-property" className={labelClass}>Property type</label>
@@ -160,7 +160,7 @@ export default function QuoteForm({ defaultService, onSuccess }: QuoteFormProps)
         <input id="quote-website" tabIndex={-1} autoComplete="off" {...register("website")} />
       </div>
 
-      <button type="submit" disabled={isSubmitting} className="min-h-12 w-full bg-[#245548] px-5 py-3 font-bold text-white hover:bg-[#18372f] disabled:cursor-not-allowed disabled:opacity-60">
+      <button type="submit" disabled={isSubmitting} className="min-h-12 w-full bg-[#007f78] px-5 py-3 font-bold text-white hover:bg-[#082638] disabled:cursor-not-allowed disabled:opacity-60">
         {isSubmitting ? "Sending request..." : "Submit Quote Request"}
       </button>
       <p className="text-center text-xs leading-5 text-slate-500">No account needed. We will use your details only to respond to this enquiry.</p>

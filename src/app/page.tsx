@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
+import BrandHeroImage from "@/components/BrandHeroImage";
 
 const services = [
   ["01", "Design & Build", "One accountable team from your first idea through to final handover.", ""],
@@ -20,10 +21,8 @@ const steps = [
   ["05", "Handover", "A thorough final check, clean handover and dependable aftercare."],
 ];
 
-const heroImage = "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&q=88";
-
 const projects = [
-  [heroImage, "Richmond", "Rear extension & kitchen"],
+  ["https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&q=88", "Richmond", "Rear extension & kitchen"],
   ["https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=1200&q=82", "Hampstead", "Full house refurbishment"],
   ["https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1200&q=82", "Clapham", "Contemporary interior"],
 ];
@@ -55,25 +54,25 @@ const trustItems = [
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-white text-[#101c35]">
+    <div className="min-h-screen bg-white text-[#082638]">
       <Navbar />
       <main>
-        <section className="grid min-h-0 overflow-hidden bg-[#101c35] lg:min-h-[680px] lg:grid-cols-[.93fr_1.07fr]">
-          <div className="flex items-center bg-[#101c35] px-5 py-14 text-white sm:px-8 sm:py-20 lg:px-12 xl:pl-[max(3rem,calc((100vw-1280px)/2+2.5rem))]">
+        <section className="grid min-h-0 overflow-hidden bg-[#082638] lg:min-h-[680px] lg:grid-cols-[.93fr_1.07fr]">
+          <div className="flex items-center bg-[#082638] px-5 py-14 text-white sm:px-8 sm:py-20 lg:px-12 xl:pl-[max(3rem,calc((100vw-1280px)/2+2.5rem))]">
             <div className="max-w-2xl">
-              <p className="mb-5 text-xs font-bold uppercase tracking-[.22em] text-[#d5ad55]">London design & build specialists</p>
+              <p className="mb-5 text-xs font-bold uppercase tracking-[.22em] text-[#62ccc3]">London design & build specialists</p>
               <h1 className="text-[2.55rem] font-extrabold leading-[1.03] tracking-[-.05em] sm:text-6xl lg:text-7xl">
                 Transforming
                 <br />
-                <span className="font-editorial text-[1.12em] text-[#d5ad55]">London homes.</span>
+                <span className="font-editorial text-[1.12em] text-[#62ccc3]">London homes.</span>
               </h1>
               <p className="mt-6 max-w-xl text-base leading-7 text-white sm:text-lg">Extensions, refurbishments and complete property improvements - delivered beautifully, reliably and completely.</p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Link href="/contact" className="rcb-gold-btn">Get a quote <span>-&gt;</span></Link>
+                <Link href="/contact" className="rcb-accent-btn">Get a quote <span>-&gt;</span></Link>
                 <a href="tel:+447341171991" className="rcb-outline-btn">Call +44 7341 171991</a>
               </div>
               <div className="mt-9 flex flex-wrap items-center gap-4 border-t border-white/15 pt-6">
-                <span className="tracking-[.12em] text-[#d5ad55]">*****</span>
+                <span className="tracking-[.12em] text-[#62ccc3]">*****</span>
                 <div>
                   <p className="text-sm font-bold">4.9 customer rating</p>
                   <p className="text-xs text-white/55">Verified client feedback</p>
@@ -86,24 +85,16 @@ export default function HomePage() {
               </div>
             </div>
           </div>
-          <div className="relative min-h-[340px] overflow-hidden bg-slate-200 sm:min-h-[420px] lg:min-h-full">
-            <Image
-              src={heroImage}
-              alt="Completed London home extension with a bright kitchen and garden view"
-              fill
-              priority
-              sizes="(min-width: 1024px) 54vw, 100vw"
-              className="object-cover"
-              quality={78}
-            />
-            <div className="absolute bottom-4 left-4 right-4 bg-[#f7f3e9] px-5 py-4 text-[#18372f] shadow-xl sm:bottom-5 sm:left-auto sm:right-5">
-              <p className="text-[10px] font-bold uppercase tracking-[.18em] text-[#75551f]">Recently completed</p>
-              <p className="mt-1 text-sm font-bold">Rear extension - Richmond</p>
+          <div className="relative min-h-[340px] overflow-hidden bg-[#082638] sm:min-h-[420px] lg:min-h-full">
+            <BrandHeroImage priority />
+            <div className="absolute bottom-4 left-4 right-4 border-l-2 border-[#62ccc3] bg-[#082638]/90 px-5 py-4 text-white shadow-xl backdrop-blur-sm sm:bottom-5 sm:left-auto sm:right-5">
+              <p className="text-[10px] font-bold uppercase tracking-[.18em] text-[#62ccc3]">Designed around your life</p>
+              <p className="mt-1 text-sm font-bold">A fresh perspective on London living</p>
             </div>
           </div>
         </section>
 
-        <section className="border-b border-[#101c35]/10 bg-[#f5f6f8]">
+        <section className="border-b border-[#082638]/10 bg-[#f5f7f8]">
           <div className="mx-auto grid max-w-7xl grid-cols-2 gap-px px-5 sm:grid-cols-4 sm:px-8 lg:px-10">
             <div className="trust-cell"><b>15+</b><span>Years experience</span></div>
             <div className="trust-cell"><b>250+</b><span>Projects delivered</span></div>
@@ -121,15 +112,15 @@ export default function HomePage() {
               </div>
               <div className="max-w-2xl lg:justify-self-end">
                 <p className="text-lg leading-8 text-slate-600">Building work should not mean chasing six different contractors. We coordinate every specialist, every delivery and every detail so your project moves forward with confidence.</p>
-                <Link href="/contact" className="mt-6 inline-flex items-center gap-3 border-b-2 border-[#c99d3d] pb-1 text-sm font-bold text-[#101c35]">Talk to our team <span>-&gt;</span></Link>
+                <Link href="/contact" className="mt-6 inline-flex items-center gap-3 border-b-2 border-[#007f78] pb-1 text-sm font-bold text-[#082638]">Talk to our team <span>-&gt;</span></Link>
               </div>
             </div>
             <div className="mt-14 grid border-l border-t border-slate-200 sm:grid-cols-2 lg:grid-cols-3">
               {services.map(([n, t, d, href]) => (
-                <div key={n} className="group border-b border-r border-slate-200 p-7 transition hover:bg-[#101c35] sm:p-9">
+                <div key={n} className="group border-b border-r border-slate-200 p-7 transition hover:bg-[#082638] sm:p-9">
                   <div className="flex justify-between">
-                    <span className="text-xs font-bold text-[#c99d3d]">{n}</span>
-                    <span aria-hidden="true" className="text-xl text-[#c99d3d] transition group-hover:translate-x-1">-&gt;</span>
+                    <span className="text-xs font-bold text-[#007f78]">{n}</span>
+                    <span aria-hidden="true" className="text-xl text-[#007f78] transition group-hover:translate-x-1">-&gt;</span>
                   </div>
                   <h3 className="mt-10 text-xl font-bold group-hover:text-white">{href ? <Link href={href}>{t}</Link> : t}</h3>
                   <p className="mt-3 text-sm leading-6 text-slate-500 group-hover:text-white/65">{d}</p>
@@ -139,7 +130,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="process" className="bg-[#101c35] py-20 text-white sm:py-28">
+        <section id="process" className="bg-[#082638] py-20 text-white sm:py-28">
           <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
             <div className="max-w-2xl">
               <p className="rcb-kicker">From idea to completion</p>
@@ -148,8 +139,8 @@ export default function HomePage() {
             </div>
             <div className="mt-14 grid gap-px bg-white/10 md:grid-cols-5">
               {steps.map(([n, t, d]) => (
-                <div key={n} className="bg-[#101c35] px-6 py-8">
-                  <span className="text-sm font-bold text-[#d5ad55]">{n}</span>
+                <div key={n} className="bg-[#082638] px-6 py-8">
+                  <span className="text-sm font-bold text-[#62ccc3]">{n}</span>
                   <h3 className="mt-7 font-bold">{t}</h3>
                   <p className="mt-3 text-sm leading-6 text-white/70">{d}</p>
                 </div>
@@ -158,7 +149,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="projects" className="scroll-mt-28 bg-[#f5f6f8] py-20 sm:py-28">
+        <section id="projects" className="scroll-mt-28 bg-[#f5f7f8] py-20 sm:py-28">
           <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
             <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
               <div>
@@ -181,7 +172,7 @@ export default function HomePage() {
                     />
                   </div>
                   <div className="p-6">
-                    <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#c99d3d]">{place}</p>
+                    <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#007f78]">{place}</p>
                     <h3 className="mt-2 text-lg font-bold">{title}</h3>
                   </div>
                 </article>
@@ -190,7 +181,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="bg-[#101c35] py-20 text-white sm:py-28">
+        <section className="bg-[#082638] py-20 text-white sm:py-28">
           <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
             <div className="grid gap-8 border-b border-white/15 pb-10 md:grid-cols-[1fr_auto] md:items-end">
               <div>
@@ -198,7 +189,7 @@ export default function HomePage() {
                 <h2 className="rcb-title mt-4 !text-white">Trusted by homeowners<br />across London.</h2>
               </div>
               <div className="md:text-right">
-                <div className="text-2xl tracking-[.12em] text-[#d5ad55]">*****</div>
+                <div className="text-2xl tracking-[.12em] text-[#62ccc3]">*****</div>
                 <p className="mt-2 text-sm font-bold">4.9 average customer rating</p>
                 <p className="mt-1 text-xs text-white/70">Based on verified client feedback</p>
               </div>
@@ -206,7 +197,7 @@ export default function HomePage() {
             <div className="mt-10 grid gap-5 lg:grid-cols-3">
               {reviews.map(([quote, name, project]) => (
                 <blockquote key={name} className="flex min-h-[300px] flex-col border border-white/15 bg-white/[.04] p-7 sm:p-8">
-                  <div className="text-sm tracking-[.18em] text-[#d5ad55]">*****</div>
+                  <div className="text-sm tracking-[.18em] text-[#62ccc3]">*****</div>
                   <p className="mt-7 flex-1 text-base leading-7 text-white/78">&quot;{quote}&quot;</p>
                   <footer className="mt-8 border-t border-white/10 pt-5">
                     <cite className="font-bold not-italic text-white">{name}</cite>
@@ -218,7 +209,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="border-y border-[#18372f]/10 bg-[#f5f6f8] py-20 sm:py-24">
+        <section className="border-y border-[#082638]/10 bg-[#f5f7f8] py-20 sm:py-24">
           <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
             <div className="grid gap-8 lg:grid-cols-[.75fr_1.25fr]">
               <div>
@@ -227,7 +218,7 @@ export default function HomePage() {
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
                 {trustItems.map(([title, copy]) => (
-                  <article key={title} className="border border-[#18372f]/10 bg-white p-6">
+                  <article key={title} className="border border-[#082638]/10 bg-white p-6">
                     <h3 className="font-bold">{title}</h3>
                     <p className="mt-3 text-sm leading-6 text-slate-600">{copy}</p>
                   </article>
@@ -237,13 +228,13 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="bg-[#d5ad55] py-16">
+        <section className="bg-[#62ccc3] py-16">
           <div className="mx-auto flex max-w-7xl flex-col justify-between gap-8 px-5 sm:px-8 md:flex-row md:items-center lg:px-10">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[.2em] text-[#18372f]">Let&apos;s build it properly</p>
+              <p className="text-xs font-bold uppercase tracking-[.2em] text-[#082638]">Let&apos;s build it properly</p>
               <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Tell us about your project.</h2>
             </div>
-            <Link href="/contact" className="inline-flex min-h-14 items-center justify-center gap-10 bg-[#101c35] px-7 font-bold text-white">Get a quote <span>-&gt;</span></Link>
+            <Link href="/contact" className="inline-flex min-h-14 items-center justify-center gap-10 bg-[#082638] px-7 font-bold text-white">Get a quote <span>-&gt;</span></Link>
           </div>
         </section>
       </main>
