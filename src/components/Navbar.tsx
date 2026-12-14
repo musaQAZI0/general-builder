@@ -42,7 +42,7 @@ export default function Navbar() {
   const authed = status === "authenticated";
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#082638]/10 bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-[#082638]/10 bg-white">
       <div className="hidden border-b border-[#082638]/10 bg-[#082638] text-white lg:block">
         <div className="mx-auto flex h-10 max-w-7xl items-center justify-between px-10 text-xs">
           <span className="font-semibold text-white/70">Company Reg. No. {COMPANY.registrationNumber}</span>

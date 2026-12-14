@@ -88,7 +88,7 @@ export default function DashboardPage() {
       {menuOpen && <button aria-label="Close dashboard overlay" onClick={() => setMenuOpen(false)} className="fixed inset-0 z-40 bg-black/40 lg:hidden" />}
 
       <main id="overview" className="min-w-0 pb-24">
-        <header className="sticky top-0 z-30 flex h-[74px] items-center justify-between border-b border-[#082638]/10 bg-white/95 px-5 backdrop-blur sm:px-8 lg:px-10">
+        <header className="sticky top-0 z-30 flex h-[74px] items-center justify-between border-b border-[#082638]/10 bg-white px-5 sm:px-8 lg:px-10">
           <button onClick={() => setMenuOpen(true)} aria-label="Open dashboard menu" className="grid h-10 w-10 place-items-center border border-[#082638]/15 text-xl lg:hidden">=</button>
           <div className="hidden lg:block">
             <p className="text-xs font-bold uppercase tracking-[.18em] text-slate-400">Client workspace</p>
