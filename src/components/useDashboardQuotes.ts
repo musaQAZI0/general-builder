@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 
-interface QuoteSummary {
+export interface QuoteSummary {
   _id: string;
   service?: string;
   message: string;
@@ -12,6 +12,7 @@ interface QuoteSummary {
   status: string;
   adminNotes?: string;
   createdAt: string;
+  updatedAt?: string;
 }
 
 export function useDashboardQuotes() {

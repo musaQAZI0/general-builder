@@ -7,7 +7,7 @@ return (<>
             <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
               <div>
                 <p className="text-xs font-bold uppercase tracking-[.18em] text-[#007f78]">Start a project</p>
-                <h1 className="mt-2 text-3xl font-bold">Choose a service</h1>
+                <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Choose a service</h1>
               </div>
               <p className="max-w-md text-sm leading-6 text-slate-600">Pick the closest service. You can add specific details in the request form.</p>
             </div>
@@ -21,7 +21,7 @@ return (<>
                 >
                   <span className="text-xs font-bold text-[#007f78] group-hover:text-[#62ccc3]">{service.icon}</span>
                   <h3 className="mt-auto font-bold">{service.title}</h3>
-                  <p className="mt-2 text-xs leading-5 text-slate-500 group-hover:text-white/65">{service.description}</p>
+                  <p className="mt-2 text-sm leading-6 text-slate-600 group-hover:text-white/85">{service.description}</p>
                 </Link>
               ))}
             </div>

@@ -4,6 +4,8 @@
 
 :root { --ink:#082638; --green:#007f78; --canvas:#f5f7f8; --sand:#62ccc3; --muted:#627580; }
 html { scroll-behavior:smooth; }
+.dashboard-shell :is(a, button, summary):focus-visible { outline:2px solid #007f78; outline-offset:4px; }
+.dashboard-shell aside :is(a, button):focus-visible { outline-color:#62ccc3; }
 body { @apply bg-canvas font-sans text-ink antialiased; overflow-x:hidden; font-feature-settings:"kern" 1,"liga" 1,"calt" 1; text-rendering:optimizeLegibility; }
 ::selection { background:#62ccc3; color:#082638; }
 

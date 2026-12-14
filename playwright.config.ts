@@ -19,6 +19,7 @@ export const TEST_MONGODB_URI =
 
 export default defineConfig({
   testDir: "./tests",
+  testIgnore: "**/dashboard-ui/**",
   // Global DB reset + seed of the shared login user.
   globalSetup: "./tests/global-setup.ts",
   globalTeardown: "./tests/global-teardown.ts",

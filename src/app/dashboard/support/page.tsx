@@ -5,8 +5,8 @@ return (<>
           <section aria-label="Support">
             <div className="flex flex-col justify-between gap-6 border-t border-[#082638]/10 py-8 sm:flex-row sm:items-center">
               <div>
-                <h1 className="text-3xl font-bold">Need help?</h1>
-                <p className="mt-1 text-sm text-slate-500">Contact accounts for invoices, or start a request for project work.</p>
+                <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Need help?</h1>
+                <p className="mt-3 text-sm leading-6 text-slate-600">Contact accounts for invoices, or start a request for project work.</p>
               </div>
               <div className="flex flex-col gap-2 text-sm font-bold sm:items-end">
                 <a href={COMPANY.accounts.phoneHref} className="text-[#007f78]">{COMPANY.accounts.phone}</a>
