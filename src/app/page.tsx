@@ -3,6 +3,7 @@ import Link from "next/link";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import BrandHeroImage from "@/components/BrandHeroImage";
+import { COMPANY } from "@/lib/company";
 
 const services = [
   ["01", "Design & Build", "One accountable team from your first idea through to final handover.", ""],
@@ -69,7 +70,7 @@ export default function HomePage() {
               <p className="mt-6 max-w-xl text-base leading-7 text-white sm:text-lg">Extensions, refurbishments and complete property improvements - delivered beautifully, reliably and completely.</p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link href="/contact" className="rcb-accent-btn">Get a quote <span>-&gt;</span></Link>
-                <a href="tel:+447341171991" className="rcb-outline-btn">Call +44 7341 171991</a>
+                <a href={COMPANY.whatsapp.href} target="_blank" rel="noopener noreferrer" className="rcb-outline-btn">WhatsApp {COMPANY.whatsapp.label}</a>
               </div>
               <div className="mt-9 flex flex-wrap items-center gap-4 border-t border-white/15 pt-6">
                 <span className="tracking-[.12em] text-[#62ccc3]">*****</span>

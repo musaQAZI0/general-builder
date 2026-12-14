@@ -25,6 +25,7 @@ export default function ContactPage({ searchParams }: { searchParams?: { service
             <p className="mt-2 text-sm leading-6 text-slate-600">
               Request a quote without creating an account. Share the essentials and we&apos;ll follow up.
             </p>
+            <a href={COMPANY.whatsapp.href} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex min-h-11 items-center text-sm font-bold text-[#007f78] underline underline-offset-4">WhatsApp {COMPANY.whatsapp.label}</a>
             <div className="mt-6">
               <QuoteForm defaultService={selectedService} />
             </div>

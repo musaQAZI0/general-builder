@@ -33,6 +33,7 @@ export default function Footer() {
 
         <div className="flex flex-col gap-3 text-sm text-white/75">
           <Link href="/contact" className="hover:text-[#62ccc3]">Get a quote</Link>
+          <a href={COMPANY.whatsapp.href} target="_blank" rel="noopener noreferrer" className="hover:text-[#62ccc3]">WhatsApp {COMPANY.whatsapp.label}</a>
           <Link href="/login" className="hover:text-[#62ccc3]">Client login</Link>
           <p className="pt-2 font-bold text-white">Areas served</p>
           <Link href="/areas/richmond" className="hover:text-[#62ccc3]">Richmond</Link>
