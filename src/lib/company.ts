@@ -9,13 +9,13 @@ export const COMPANY = {
   },
   accounts: {
     label: "Accounts Department",
-    phone: "07440 050152",
-    phoneHref: "tel:+447440050152",
+    phone: "07341 171991",
+    phoneHref: "tel:+447341171991",
     email: "flintlimited.co@gmail.com",
     emailHref: "mailto:flintlimited.co@gmail.com",
   },
   mainPhone: {
-    label: "07440 050152",
-    href: "tel:+447440050152",
+    label: "07341 171991",
+    href: "tel:+447341171991",
   },
 };

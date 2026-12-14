@@ -23,7 +23,7 @@ test("homepage includes local contractor structured data", async ({ page }) => {
     "@type": "GeneralContractor",
     name: "Flint LTD",
     url: "https://flintltd.co.uk",
-    telephone: "+447440050152",
+    telephone: "+447341171991",
     address: {
       "@type": "PostalAddress",
       streetAddress: "66 Paul Street",
@@ -40,7 +40,7 @@ test("contact page exposes accounts details", async ({ page }) => {
 
   await expect(page.getByRole("heading", { name: "Invoice and payment queries" })).toBeVisible();
   const accountsCard = page.getByRole("complementary");
-  await expect(accountsCard.getByRole("link", { name: /07440/ })).toBeVisible();
+  await expect(accountsCard.getByRole("link", { name: "07341 171991", exact: true })).toBeVisible();
   await expect(accountsCard.getByRole("link", { name: "flintlimited.co@gmail.com" })).toBeVisible();
   await expect(accountsCard.getByText("17166164")).toBeVisible();
 });
